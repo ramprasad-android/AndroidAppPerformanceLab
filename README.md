@@ -1,13 +1,15 @@
-# Compose Performance Lab
+# Android App Performance Lab
 
 A deliberately flawed Jetpack Compose app for learning Android Studio Profiler.
+
+<img width="1080" height="2460" alt="image" src="https://github.com/user-attachments/assets/75df955a-82ec-43c2-a421-e67744a29c18" />
+
 
 ## Included problems
 
 1. **Activity memory leak**: `ActivityLeakStore` is a process-wide singleton that strongly retains each Activity. Tap "Leak this Activity + recreate" several times. The old Activity instances remain reachable.
 2. **UI jank**: Enable the jank switch and scroll the transaction list. Each row blocks the main thread for 28 ms during composition.
 
-These are intentionally bad patterns. Never copy them into a real app.
 
 ## Open and run
 
@@ -16,7 +18,6 @@ These are intentionally bad patterns. Never copy them into a real app.
 3. Allow Gradle sync.
 4. Run the `debug` variant on a physical Android device or emulator.
 
-The project uses a single app module to keep the exercise small.
 
 ## Exercise A — reproduce and find the Activity leak
 
@@ -31,6 +32,8 @@ The project uses a single app module to keep the exercise small.
 8. The singleton's strong reference is why the old Activity cannot be collected.
 
 Optional: LeakCanary is included in the debug variant. It may report retained Activity instances after its detection delay.
+
+<img width="2820" height="1484" alt="image" src="https://github.com/user-attachments/assets/ef5552c6-a031-4b70-ac13-108c3cc26e7c" />
 
 ## Exercise B — reproduce and find UI jank
 
@@ -55,9 +58,3 @@ The manifest includes `<profileable android:shell="true" />`. For a real release
 - Remove the static Activity reference. Never retain Activity instances in process-wide singletons.
 - Move expensive work off the main thread, and never call blocking operations from a Composable.
 - Keep Composables fast, deterministic, and side-effect free.
-
-## Notes
-
-- This is a teaching project, not a banking app and not production-ready.
-- The Gradle plugin/dependency versions are pinned as a compatible example set; Android Studio may suggest newer versions.
-- If Gradle sync fails because a version is unavailable in your environment, update the Android Gradle Plugin, Gradle wrapper, Kotlin and Compose dependencies as a compatible set.
